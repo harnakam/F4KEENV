@@ -13,6 +13,15 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "abstractapi-key",
+    "service": "abstractapi",
+    "variable": "ABSTRACT_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "abstractapi-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "adafruit-api-key",
     "service": "adafruit",
     "variable": "ADAFRUIT_KEY",
@@ -39,17 +48,40 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "adobe-client-secret",
-    "service": "adobe",
-    "variable": "P8E__KEY",
+    "id": "adyen-api-key",
+    "service": "adyen",
+    "variable": "ADYEN_API_KEY",
     "format": "regex",
-    "pattern": "(?a:(?i:p8e-[a-z0-9]{32}))",
-    "rule_id": "adobe-client-secret",
-    "detector_regex": "(?a:(?i:\\b(p8e-[a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "\\b(p8e-(?i)[a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/adobe.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "AQE[A-Za-z0-9_-]{70}",
+    "rule_id": "adyen-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "agora-app-certificate",
+    "service": "agora",
+    "variable": "AGORA_APP_CERTIFICATE",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "agora-app-certificate",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "ai21-api-key",
+    "service": "ai21",
+    "variable": "AI21_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "ai21-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "airbyte-api-key",
+    "service": "airbyte",
+    "variable": "AIRBYTE_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{48}",
+    "rule_id": "airbyte-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "airtable-api-key",
@@ -60,19 +92,6 @@
     "rule_id": "airtable-api-key",
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:airtable)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{17})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:airtable)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{17})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/airtable.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "airtable-personnal-access-token",
-    "service": "airtable",
-    "variable": "AIRTABLE_KEY",
-    "format": "regex",
-    "pattern": "(?a:pat[A-Za-z0-9]{14}\\.[a-f0-9]{64})",
-    "rule_id": "airtable-personnal-access-token",
-    "detector_regex": "(?a:\\b(pat[A-Za-z0-9]{14}\\.[a-f0-9]{64})\\b)",
-    "source_regex": "\\b(pat[[:alnum:]]{14}\\.[a-f0-9]{64})\\b",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/airtable.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
@@ -91,19 +110,6 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "alibaba-access-key-id",
-    "service": "alibaba",
-    "variable": "LTAI_KEY",
-    "format": "regex",
-    "pattern": "(?a:(?i:LTAI[a-z0-9]{20}))",
-    "rule_id": "alibaba-access-key-id",
-    "detector_regex": "(?a:(?i:\\b(LTAI[a-z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "\\b(LTAI(?i)[a-z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/alibaba.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
     "id": "alibaba-secret-key",
     "service": "alibaba",
     "variable": "ALIBABA_KEY",
@@ -115,6 +121,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/alibaba.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "amplitude-api-key",
+    "service": "amplitude",
+    "variable": "AMPLITUDE_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "amplitude-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "anthropic-admin-api-key",
@@ -130,23 +145,31 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "anthropic-api-key",
-    "service": "anthropic",
-    "variable": "ANTHROPIC_API_KEY",
-    "format": "parts",
-    "parts": [
-      "sk-ant-api03-",
-      {
-        "length": 93,
-        "alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"
-      },
-      "AA"
-    ],
-    "pattern": "sk-ant-api03-[A-Za-z0-9_-]{93}AA",
-    "rule_id": "anthropic-api-key",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "\\b(sk-ant-api03-[a-zA-Z0-9_\\-]{93}AA)(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
+    "id": "apollo-api-key",
+    "service": "apollo",
+    "variable": "APOLLO_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{22}",
+    "rule_id": "apollo-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "appwrite-api-key",
+    "service": "appwrite",
+    "variable": "APPWRITE_API_KEY",
+    "format": "regex",
+    "pattern": "standard_[a-f0-9]{64}",
+    "rule_id": "appwrite-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "arize-api-key",
+    "service": "arize",
+    "variable": "ARIZE_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{43}",
+    "rule_id": "arize-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "asana-client-id",
@@ -162,17 +185,13 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "asana-client-secret",
-    "service": "asana",
-    "variable": "ASANA_KEY",
+    "id": "assemblyai-api-key",
+    "service": "assemblyai",
+    "variable": "ASSEMBLYAI_API_KEY",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{32})",
-    "rule_id": "asana-client-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:asana)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:asana)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/asana.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "assemblyai-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "atlassian-api-token",
@@ -188,6 +207,15 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "auth0-client-secret",
+    "service": "auth0",
+    "variable": "AUTH0_CLIENT_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{64}",
+    "rule_id": "auth0-client-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "authress-service-client-access-key",
     "service": "authress",
     "variable": "SC__KEY",
@@ -199,6 +227,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/authress.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "avalara-license-key",
+    "service": "avalara",
+    "variable": "AVALARA_LICENSE_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{16}",
+    "rule_id": "avalara-license-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "aws-access-token",
@@ -219,6 +256,15 @@
     "detector_regex": "\\b((?:A3T[A-Z0-9]|AKIA|ASIA|ABIA|ACCA)[A-Z2-7]{16})\\b"
   },
   {
+    "id": "axiom-api-token",
+    "service": "axiom",
+    "variable": "AXIOM_TOKEN",
+    "format": "regex",
+    "pattern": "xaat-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "axiom-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "azure-ad-client-secret",
     "service": "azure",
     "variable": "AZURE_KEY",
@@ -230,6 +276,24 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/azure.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "backblaze-app-key",
+    "service": "backblaze",
+    "variable": "B2_APPLICATION_KEY",
+    "format": "regex",
+    "pattern": "K00[A-Za-z0-9+/]{28}",
+    "rule_id": "backblaze-app-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "baseten-api-key",
+    "service": "baseten",
+    "variable": "BASETEN_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "baseten-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "beamer-api-token",
@@ -245,6 +309,24 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "betterstack-api-token",
+    "service": "betterstack",
+    "variable": "BETTERSTACK_API_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{24}",
+    "rule_id": "betterstack-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "bigcommerce-access-token",
+    "service": "bigcommerce",
+    "variable": "BIGCOMMERCE_ACCESS_TOKEN",
+    "format": "regex",
+    "pattern": "[a-z0-9]{31}",
+    "rule_id": "bigcommerce-access-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "bitbucket-client-id",
     "service": "bitbucket",
     "variable": "BITBUCKET_KEY",
@@ -254,32 +336,6 @@
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:bitbucket)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:bitbucket)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/bitbucket.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "bitbucket-client-secret",
-    "service": "bitbucket",
-    "variable": "BITBUCKET_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-z0-9=_\\-]{64})",
-    "rule_id": "bitbucket-client-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:bitbucket)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:bitbucket)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/bitbucket.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "bittrex-access-key",
-    "service": "bittrex",
-    "variable": "BITTREX_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-z0-9]{32})",
-    "rule_id": "bittrex-access-key",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:bittrex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:bittrex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/bittrex.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
@@ -297,6 +353,150 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "braintree-private-key",
+    "service": "braintree",
+    "variable": "BRAINTREE_PRIVATE_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "braintree-private-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "braintrust-api-key",
+    "service": "braintrust",
+    "variable": "BRAINTRUST_API_KEY",
+    "format": "regex",
+    "pattern": "sk-[A-Za-z0-9]{48}",
+    "rule_id": "braintrust-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "braze-api-key",
+    "service": "braze",
+    "variable": "BRAZE_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "braze-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "brevo-api-key",
+    "service": "brevo",
+    "variable": "BREVO_API_KEY",
+    "format": "regex",
+    "pattern": "xkeysib-[a-f0-9]{64}-[A-Za-z0-9]{16}",
+    "rule_id": "brevo-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "brex-api-token",
+    "service": "brex",
+    "variable": "BREX_API_TOKEN",
+    "format": "regex",
+    "pattern": "bxt_[A-Za-z0-9]{48}",
+    "rule_id": "brex-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "browserstack-access-key",
+    "service": "browserstack",
+    "variable": "BROWSERSTACK_ACCESS_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{20}",
+    "rule_id": "browserstack-access-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "bugsnag-api-key",
+    "service": "bugsnag",
+    "variable": "BUGSNAG_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "bugsnag-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "bunny-api-key",
+    "service": "bunny",
+    "variable": "BUNNY_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "bunny-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "calendly-api-key",
+    "service": "calendly",
+    "variable": "CALENDLY_API_KEY",
+    "format": "regex",
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "calendly-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "cerebras-api-key",
+    "service": "cerebras",
+    "variable": "CEREBRAS_API_KEY",
+    "format": "regex",
+    "pattern": "csk-[A-Za-z0-9]{48}",
+    "rule_id": "cerebras-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "checkly-api-key",
+    "service": "checkly",
+    "variable": "CHECKLY_API_KEY",
+    "format": "regex",
+    "pattern": "cu_[a-f0-9]{32}",
+    "rule_id": "checkly-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "checkr-api-key",
+    "service": "checkr",
+    "variable": "CHECKR_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "checkr-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "chroma-api-key",
+    "service": "chroma",
+    "variable": "CHROMA_API_KEY",
+    "format": "regex",
+    "pattern": "ck-[A-Za-z0-9]{48}",
+    "rule_id": "chroma-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "chromatic-project-token",
+    "service": "chromatic",
+    "variable": "CHROMATIC_PROJECT_TOKEN",
+    "format": "regex",
+    "pattern": "chpt_[a-f0-9]{15}",
+    "rule_id": "chromatic-project-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "clearbit-api-key",
+    "service": "clearbit",
+    "variable": "CLEARBIT_API_KEY",
+    "format": "regex",
+    "pattern": "sk_[a-f0-9]{32}",
+    "rule_id": "clearbit-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "clerk-secret-key",
+    "service": "clerk",
+    "variable": "CLERK_SECRET_KEY",
+    "format": "regex",
+    "pattern": "sk_live_[A-Za-z0-9]{43}",
+    "rule_id": "clerk-secret-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "clickhouse-cloud-api-secret-key",
     "service": "clickhouse",
     "variable": "CLICKHOUSE_KEY",
@@ -308,6 +508,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/clickhouse.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "clickup-api-token",
+    "service": "clickup",
+    "variable": "CLICKUP_API_TOKEN",
+    "format": "regex",
+    "pattern": "pk_[0-9]{8}_[A-Z0-9]{32}",
+    "rule_id": "clickup-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "clojars-api-token",
@@ -336,17 +545,31 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "cloudflare-global-api-key",
-    "service": "cloudflare",
-    "variable": "CLOUDFLARE_KEY",
+    "id": "cloudinary-api-secret",
+    "service": "cloudinary",
+    "variable": "CLOUDINARY_API_SECRET",
     "format": "regex",
-    "pattern": "(?a:[a-f0-9]{37})",
-    "rule_id": "cloudflare-global-api-key",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:cloudflare)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{37})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:cloudflare)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{37})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/cloudflare.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[A-Za-z0-9_-]{27}",
+    "rule_id": "cloudinary-api-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "cockroachdb-api-key",
+    "service": "cockroachdb",
+    "variable": "COCKROACH_API_KEY",
+    "format": "regex",
+    "pattern": "CCDB1_[A-Za-z0-9_-]{48}",
+    "rule_id": "cockroachdb-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "coda-api-token",
+    "service": "coda",
+    "variable": "CODA_API_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "coda-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "codecov-access-token",
@@ -388,19 +611,6 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "confluent-access-token",
-    "service": "confluent",
-    "variable": "CONFLUENT_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-z0-9]{16})",
-    "rule_id": "confluent-access-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:confluent)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:confluent)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/confluent.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
     "id": "confluent-secret-key",
     "service": "confluent",
     "variable": "CONFLUENT_KEY",
@@ -425,6 +635,33 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/contentful.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "convex-deploy-key",
+    "service": "convex",
+    "variable": "CONVEX_DEPLOY_KEY",
+    "format": "regex",
+    "pattern": "prod:[a-z]{6}-[a-z]{6}-[0-9]{3}\\|[A-Za-z0-9+/]{40}=",
+    "rule_id": "convex-deploy-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "crisp-api-key",
+    "service": "crisp",
+    "variable": "CRISP_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{64}",
+    "rule_id": "crisp-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "dagster-cloud-token",
+    "service": "dagster",
+    "variable": "DAGSTER_CLOUD_API_TOKEN",
+    "format": "regex",
+    "pattern": "user:[a-f0-9]{32}",
+    "rule_id": "dagster-cloud-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "databricks-api-token",
@@ -457,6 +694,33 @@
     "detector_regex": "(?i)[\\w.-]{0,50}?(?:datadog)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
   },
   {
+    "id": "dbt-cloud-token",
+    "service": "dbt",
+    "variable": "DBT_CLOUD_API_TOKEN",
+    "format": "regex",
+    "pattern": "dbtc_[A-Za-z0-9_-]{36}",
+    "rule_id": "dbt-cloud-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "deepgram-api-key",
+    "service": "deepgram",
+    "variable": "DEEPGRAM_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "deepgram-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "deepseek-api-key",
+    "service": "deepseek",
+    "variable": "DEEPSEEK_API_KEY",
+    "format": "regex",
+    "pattern": "sk-[a-f0-9]{32}",
+    "rule_id": "deepseek-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "defined-networking-api-token",
     "service": "definednetworking",
     "variable": "DNKEY_KEY",
@@ -468,6 +732,24 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/definednetworking.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "deno-deploy-token",
+    "service": "deno",
+    "variable": "DENO_DEPLOY_TOKEN",
+    "format": "regex",
+    "pattern": "ddp_[A-Za-z0-9]{36}",
+    "rule_id": "deno-deploy-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "descope-management-key",
+    "service": "descope",
+    "variable": "DESCOPE_MANAGEMENT_KEY",
+    "format": "regex",
+    "pattern": "K[A-Za-z0-9]{27}",
+    "rule_id": "descope-management-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "digitalocean-access-token",
@@ -488,40 +770,13 @@
     "detector_regex": "\\b(doo_v1_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
   },
   {
-    "id": "digitalocean-pat",
-    "service": "digitalocean",
-    "variable": "DIGITALOCEAN_PAT",
-    "format": "parts",
-    "parts": [
-      "dop_v1_",
-      {
-        "length": 64,
-        "alphabet": "0123456789abcdef"
-      }
-    ],
-    "pattern": "dop_v1_[a-f0-9]{64}",
-    "rule_id": "digitalocean-pat",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "\\b(dop_v1_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
-  },
-  {
-    "id": "digitalocean-refresh-token",
-    "service": "digitalocean",
-    "variable": "DIGITALOCEAN_REFRESH_TOKEN",
-    "format": "parts",
-    "parts": [
-      "dor_v1_",
-      {
-        "length": 64,
-        "alphabet": "0123456789abcdef"
-      }
-    ],
-    "pattern": "dor_v1_[a-f0-9]{64}",
-    "rule_id": "digitalocean-refresh-token",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "(?i)\\b(dor_v1_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
+    "id": "directus-token",
+    "service": "directus",
+    "variable": "DIRECTUS_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{32}",
+    "rule_id": "directus-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "discord-api-token",
@@ -537,34 +792,13 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "discord-client-id",
-    "service": "discord",
-    "variable": "DISCORD_KEY",
+    "id": "docusign-integration-key",
+    "service": "docusign",
+    "variable": "DOCUSIGN_INTEGRATION_KEY",
     "format": "regex",
-    "pattern": "(?a:[0-9]{18})",
-    "rule_id": "discord-client-id",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:discord)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{18})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:discord)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{18})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/discord.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "discord-client-secret",
-    "service": "discord",
-    "variable": "DISCORD_CLIENT_SECRET",
-    "format": "parts",
-    "parts": [
-      {
-        "length": 32,
-        "alphabet": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz0123456789_-"
-      }
-    ],
-    "pattern": "[a-z0-9_-]{32}",
-    "rule_id": "discord-client-secret",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "(?i)[\\w.-]{0,50}?(?:discord)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9=_\\-]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "docusign-integration-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "doppler-api-token",
@@ -601,19 +835,6 @@
     "rule_id": "dropbox-api-token",
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:dropbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{15})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:dropbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{15})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/dropbox.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "dropbox-long-lived-api-token",
-    "service": "dropbox",
-    "variable": "DROPBOX_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-z0-9]{11}(AAAAAAAAAA)[a-z0-9\\-_=]{43})",
-    "rule_id": "dropbox-long-lived-api-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:dropbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{11}(AAAAAAAAAA)[a-z0-9\\-_=]{43})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:dropbox)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{11}(AAAAAAAAAA)[a-z0-9\\-_=]{43})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/dropbox.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
@@ -658,17 +879,13 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "easypost-test-api-token",
-    "service": "easypost",
-    "variable": "EZTK_KEY",
+    "id": "elevenlabs-api-key",
+    "service": "elevenlabs",
+    "variable": "ELEVENLABS_API_KEY",
     "format": "regex",
-    "pattern": "(?a:(?i:\\bEZTK[a-z0-9]{54}\\b))",
-    "rule_id": "easypost-test-api-token",
-    "detector_regex": "(?a:(?i:\\bEZTK[a-z0-9]{54}\\b))",
-    "source_regex": "\\bEZTK(?i)[a-z0-9]{54}\\b",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/easypost.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "sk_[a-f0-9]{48}",
+    "rule_id": "elevenlabs-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "etsy-access-token",
@@ -697,30 +914,13 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "facebook-page-access-token",
-    "service": "facebook",
-    "variable": "EAAM_KEY",
+    "id": "fal-api-key",
+    "service": "fal",
+    "variable": "FAL_KEY",
     "format": "regex",
-    "pattern": "(?a:(?i:EAA[MC][a-z0-9]{100,}))",
-    "rule_id": "facebook-page-access-token",
-    "detector_regex": "(?a:(?i:\\b(EAA[MC][a-z0-9]{100,})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "\\b(EAA[MC](?i)[a-z0-9]{100,})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/facebook.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "facebook-secret",
-    "service": "facebook",
-    "variable": "FACEBOOK_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-f0-9]{32})",
-    "rule_id": "facebook-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:facebook)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:facebook)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/facebook.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}:[a-f0-9]{32}",
+    "rule_id": "fal-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "fastly-api-token",
@@ -736,6 +936,24 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "faunadb-secret",
+    "service": "faunadb",
+    "variable": "FAUNA_SECRET",
+    "format": "regex",
+    "pattern": "fn[A-Za-z0-9_-]{40}",
+    "rule_id": "faunadb-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "figma-access-token",
+    "service": "figma",
+    "variable": "FIGMA_ACCESS_TOKEN",
+    "format": "regex",
+    "pattern": "figd_[A-Za-z0-9_-]{40}",
+    "rule_id": "figma-access-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "finicity-api-token",
     "service": "finicity",
     "variable": "FINICITY_KEY",
@@ -744,19 +962,6 @@
     "rule_id": "finicity-api-token",
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:finicity)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:finicity)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/finicity.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "finicity-client-secret",
-    "service": "finicity",
-    "variable": "FINICITY_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-z0-9]{20})",
-    "rule_id": "finicity-client-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:finicity)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:finicity)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/finicity.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
@@ -775,6 +980,24 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "fireworks-api-key",
+    "service": "fireworks",
+    "variable": "FIREWORKS_API_KEY",
+    "format": "regex",
+    "pattern": "fw_[A-Za-z0-9]{24}",
+    "rule_id": "fireworks-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "fivetran-api-secret",
+    "service": "fivetran",
+    "variable": "FIVETRAN_API_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "fivetran-api-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "flickr-access-token",
     "service": "flickr",
     "variable": "FLICKR_KEY",
@@ -784,32 +1007,6 @@
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:flickr)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:flickr)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/flickr.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "flutterwave-encryption-key",
-    "service": "flutterwave",
-    "variable": "FLWSECK_TEST_KEY",
-    "format": "regex",
-    "pattern": "(?a:(?i:FLWSECK_TEST-[a-h0-9]{12}))",
-    "rule_id": "flutterwave-encryption-key",
-    "detector_regex": "(?a:(?i:FLWSECK_TEST-[a-h0-9]{12}))",
-    "source_regex": "FLWSECK_TEST-(?i)[a-h0-9]{12}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/flutterwave.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "flutterwave-public-key",
-    "service": "flutterwave",
-    "variable": "FLWPUBK_TEST_KEY",
-    "format": "regex",
-    "pattern": "(?a:(?i:FLWPUBK_TEST-[a-h0-9]{32}-X))",
-    "rule_id": "flutterwave-public-key",
-    "detector_regex": "(?a:(?i:FLWPUBK_TEST-[a-h0-9]{32}-X))",
-    "source_regex": "FLWPUBK_TEST-(?i)[a-h0-9]{32}-X",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/flutterwave.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
@@ -825,6 +1022,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/flutterwave.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "fly-api-token",
+    "service": "fly",
+    "variable": "FLY_API_TOKEN",
+    "format": "regex",
+    "pattern": "fo1_[A-Za-z0-9_-]{43}",
+    "rule_id": "fly-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "flyio-access-token",
@@ -866,6 +1072,24 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "freshdesk-api-key",
+    "service": "freshdesk",
+    "variable": "FRESHDESK_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{20}",
+    "rule_id": "freshdesk-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "gemini-api-key",
+    "service": "gemini",
+    "variable": "GEMINI_API_KEY",
+    "format": "regex",
+    "pattern": "AIzaSy[0-9A-Za-z_-]{33}",
+    "rule_id": "gemini-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "github-app-token",
     "service": "github",
     "variable": "GITHUB_APP_TOKEN",
@@ -884,73 +1108,6 @@
     "detector_regex": "(?:ghu|ghs)_[0-9a-zA-Z]{36}"
   },
   {
-    "id": "github-fine-grained-pat",
-    "service": "github",
-    "variable": "GITHUB_PAT__KEY",
-    "format": "regex",
-    "pattern": "(?a:github_pat_\\w{82})",
-    "rule_id": "github-fine-grained-pat",
-    "detector_regex": "(?a:github_pat_\\w{82})",
-    "source_regex": "github_pat_\\w{82}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/github.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "github-oauth",
-    "service": "github",
-    "variable": "GITHUB_OAUTH",
-    "format": "parts",
-    "parts": [
-      "gho_",
-      {
-        "length": 36,
-        "alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-      }
-    ],
-    "pattern": "gho_[A-Za-z0-9]{36}",
-    "rule_id": "github-oauth",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "gho_[0-9a-zA-Z]{36}"
-  },
-  {
-    "id": "github-pat",
-    "service": "github",
-    "variable": "GITHUB_PAT",
-    "format": "parts",
-    "parts": [
-      "ghp_",
-      {
-        "length": 36,
-        "alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-      }
-    ],
-    "pattern": "ghp_[A-Za-z0-9]{36}",
-    "rule_id": "github-pat",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "ghp_[0-9a-zA-Z]{36}"
-  },
-  {
-    "id": "github-refresh-token",
-    "service": "github",
-    "variable": "GITHUB_REFRESH_TOKEN",
-    "format": "parts",
-    "parts": [
-      "ghr_",
-      {
-        "length": 36,
-        "alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-      }
-    ],
-    "pattern": "ghr_[A-Za-z0-9]{36}",
-    "rule_id": "github-refresh-token",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "ghr_[0-9a-zA-Z]{36}"
-  },
-  {
     "id": "gitlab-cicd-job-token",
     "service": "gitlab",
     "variable": "GLCBT__KEY",
@@ -959,188 +1116,6 @@
     "rule_id": "gitlab-cicd-job-token",
     "detector_regex": "(?a:glcbt-[0-9a-zA-Z]{1,5}_[0-9a-zA-Z_-]{20})",
     "source_regex": "glcbt-[0-9a-zA-Z]{1,5}_[0-9a-zA-Z_-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-deploy-token",
-    "service": "gitlab",
-    "variable": "GLDT__KEY",
-    "format": "regex",
-    "pattern": "(?a:gldt-[0-9a-zA-Z_\\-]{20})",
-    "rule_id": "gitlab-deploy-token",
-    "detector_regex": "(?a:gldt-[0-9a-zA-Z_\\-]{20})",
-    "source_regex": "gldt-[0-9a-zA-Z_\\-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-feature-flag-client-token",
-    "service": "gitlab",
-    "variable": "GLFFCT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glffct-[0-9a-zA-Z_\\-]{20})",
-    "rule_id": "gitlab-feature-flag-client-token",
-    "detector_regex": "(?a:glffct-[0-9a-zA-Z_\\-]{20})",
-    "source_regex": "glffct-[0-9a-zA-Z_\\-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-feed-token",
-    "service": "gitlab",
-    "variable": "GLFT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glft-[0-9a-zA-Z_\\-]{20})",
-    "rule_id": "gitlab-feed-token",
-    "detector_regex": "(?a:glft-[0-9a-zA-Z_\\-]{20})",
-    "source_regex": "glft-[0-9a-zA-Z_\\-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-incoming-mail-token",
-    "service": "gitlab",
-    "variable": "GLIMT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glimt-[0-9a-zA-Z_\\-]{25})",
-    "rule_id": "gitlab-incoming-mail-token",
-    "detector_regex": "(?a:glimt-[0-9a-zA-Z_\\-]{25})",
-    "source_regex": "glimt-[0-9a-zA-Z_\\-]{25}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-kubernetes-agent-token",
-    "service": "gitlab",
-    "variable": "GLAGENT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glagent-[0-9a-zA-Z_\\-]{50})",
-    "rule_id": "gitlab-kubernetes-agent-token",
-    "detector_regex": "(?a:glagent-[0-9a-zA-Z_\\-]{50})",
-    "source_regex": "glagent-[0-9a-zA-Z_\\-]{50}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-oauth-app-secret",
-    "service": "gitlab",
-    "variable": "GLOAS__KEY",
-    "format": "regex",
-    "pattern": "(?a:gloas-[0-9a-zA-Z_\\-]{64})",
-    "rule_id": "gitlab-oauth-app-secret",
-    "detector_regex": "(?a:gloas-[0-9a-zA-Z_\\-]{64})",
-    "source_regex": "gloas-[0-9a-zA-Z_\\-]{64}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-pat",
-    "service": "gitlab",
-    "variable": "GLPAT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glpat-[\\w-]{20})",
-    "rule_id": "gitlab-pat",
-    "detector_regex": "(?a:glpat-[\\w-]{20})",
-    "source_regex": "glpat-[\\w-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-pat-routable",
-    "service": "gitlab",
-    "variable": "GLPAT__KEY",
-    "format": "regex",
-    "pattern": "(?a:\\bglpat-[0-9a-zA-Z_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b)",
-    "rule_id": "gitlab-pat-routable",
-    "detector_regex": "(?a:\\bglpat-[0-9a-zA-Z_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b)",
-    "source_regex": "\\bglpat-[0-9a-zA-Z_-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-ptt",
-    "service": "gitlab",
-    "variable": "GLPTT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glptt-[0-9a-f]{40})",
-    "rule_id": "gitlab-ptt",
-    "detector_regex": "(?a:glptt-[0-9a-f]{40})",
-    "source_regex": "glptt-[0-9a-f]{40}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-rrt",
-    "service": "gitlab",
-    "variable": "GR1348941_KEY",
-    "format": "regex",
-    "pattern": "(?a:GR1348941[\\w-]{20})",
-    "rule_id": "gitlab-rrt",
-    "detector_regex": "(?a:GR1348941[\\w-]{20})",
-    "source_regex": "GR1348941[\\w-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-runner-authentication-token",
-    "service": "gitlab",
-    "variable": "GLRT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glrt-[0-9a-zA-Z_\\-]{20})",
-    "rule_id": "gitlab-runner-authentication-token",
-    "detector_regex": "(?a:glrt-[0-9a-zA-Z_\\-]{20})",
-    "source_regex": "glrt-[0-9a-zA-Z_\\-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-runner-authentication-token-routable",
-    "service": "gitlab",
-    "variable": "GLRT__KEY",
-    "format": "regex",
-    "pattern": "(?a:\\bglrt-t\\d_[0-9a-zA-Z_\\-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b)",
-    "rule_id": "gitlab-runner-authentication-token-routable",
-    "detector_regex": "(?a:\\bglrt-t\\d_[0-9a-zA-Z_\\-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b)",
-    "source_regex": "\\bglrt-t\\d_[0-9a-zA-Z_\\-]{27,300}\\.[0-9a-z]{2}[0-9a-z]{7}\\b",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-scim-token",
-    "service": "gitlab",
-    "variable": "GLSOAT__KEY",
-    "format": "regex",
-    "pattern": "(?a:glsoat-[0-9a-zA-Z_\\-]{20})",
-    "rule_id": "gitlab-scim-token",
-    "detector_regex": "(?a:glsoat-[0-9a-zA-Z_\\-]{20})",
-    "source_regex": "glsoat-[0-9a-zA-Z_\\-]{20}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "gitlab-session-cookie",
-    "service": "gitlab",
-    "variable": "GITLAB_KEY",
-    "format": "regex",
-    "pattern": "(?a:_gitlab_session=[0-9a-z]{32})",
-    "rule_id": "gitlab-session-cookie",
-    "detector_regex": "(?a:_gitlab_session=[0-9a-z]{32})",
-    "source_regex": "_gitlab_session=[0-9a-z]{32}",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/gitlab.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
@@ -1185,30 +1160,13 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "grafana-cloud-api-token",
-    "service": "grafana",
-    "variable": "GLC__KEY",
+    "id": "groq-api-key",
+    "service": "groq",
+    "variable": "GROQ_API_KEY",
     "format": "regex",
-    "pattern": "(?a:glc_[A-Za-z0-9+/]{32,400}={0,3})",
-    "rule_id": "grafana-cloud-api-token",
-    "detector_regex": "(?a:(?i:\\b(glc_[A-Za-z0-9+/]{32,400}={0,3})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)\\b(glc_[A-Za-z0-9+/]{32,400}={0,3})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/grafana.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "grafana-service-account-token",
-    "service": "grafana",
-    "variable": "GLSA__KEY",
-    "format": "regex",
-    "pattern": "(?a:glsa_[A-Za-z0-9]{32}_[A-Fa-f0-9]{8})",
-    "rule_id": "grafana-service-account-token",
-    "detector_regex": "(?a:(?i:\\b(glsa_[A-Za-z0-9]{32}_[A-Fa-f0-9]{8})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)\\b(glsa_[A-Za-z0-9]{32}_[A-Fa-f0-9]{8})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/grafana.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "gsk_[A-Za-z0-9]{52}",
+    "rule_id": "groq-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "harness-api-key",
@@ -1250,6 +1208,42 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "hasura-admin-secret",
+    "service": "hasura",
+    "variable": "HASURA_ADMIN_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "hasura-admin-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "helicone-api-key",
+    "service": "helicone",
+    "variable": "HELICONE_API_KEY",
+    "format": "regex",
+    "pattern": "sk-helicone-[a-z0-9]{7}-[a-z0-9]{7}-[a-z0-9]{7}-[a-z0-9]{7}",
+    "rule_id": "helicone-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "hellosign-api-key",
+    "service": "hellosign",
+    "variable": "HELLOSIGN_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{64}",
+    "rule_id": "hellosign-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "helpscout-api-key",
+    "service": "helpscout",
+    "variable": "HELPSCOUT_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "helpscout-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "heroku-api-key",
     "service": "heroku",
     "variable": "HEROKU_KEY",
@@ -1263,17 +1257,22 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "heroku-api-key-v2",
-    "service": "heroku",
-    "variable": "HRKU_AA_KEY",
+    "id": "hetzner-api-token",
+    "service": "hetzner",
+    "variable": "HCLOUD_TOKEN",
     "format": "regex",
-    "pattern": "(?a:(HRKU-AA[0-9a-zA-Z_-]{58}))",
-    "rule_id": "heroku-api-key-v2",
-    "detector_regex": "(?a:\\b((HRKU-AA[0-9a-zA-Z_-]{58}))(?:[\\x60'\"\\s;]|\\\\[nr]|$))",
-    "source_regex": "\\b((HRKU-AA[0-9a-zA-Z_-]{58}))(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/heroku.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[A-Za-z0-9]{64}",
+    "rule_id": "hetzner-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "honeycomb-api-key",
+    "service": "honeycomb",
+    "variable": "HONEYCOMB_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{22}",
+    "rule_id": "honeycomb-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "hubspot-api-key",
@@ -1302,17 +1301,22 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "huggingface-organization-api-token",
-    "service": "huggingface",
-    "variable": "API_ORG__KEY",
+    "id": "hunter-api-key",
+    "service": "hunter",
+    "variable": "HUNTER_API_KEY",
     "format": "regex",
-    "pattern": "(?a:api_org_(?i:[a-z]{34}))",
-    "rule_id": "huggingface-organization-api-token",
-    "detector_regex": "(?a:\\b(api_org_(?i:[a-z]{34}))(?:[\\x60'\"\\s;]|\\\\[nr]|$))",
-    "source_regex": "\\b(api_org_(?i:[a-z]{34}))(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/huggingface.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "hunter-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "hygraph-auth-token",
+    "service": "hygraph",
+    "variable": "HYGRAPH_AUTH_TOKEN",
+    "format": "regex",
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "hygraph-auth-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "hypixel-uuid",
@@ -1323,6 +1327,24 @@
     "source": "https://api.hypixel.net/",
     "rule_id": null,
     "evidence": "approximation: official docs confirm API-Key header, not UUID syntax; not verified as current format"
+  },
+  {
+    "id": "imgix-api-key",
+    "service": "imgix",
+    "variable": "IMGIX_API_KEY",
+    "format": "regex",
+    "pattern": "ak_[a-f0-9]{64}",
+    "rule_id": "imgix-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "incidentio-api-key",
+    "service": "incidentio",
+    "variable": "INCIDENT_IO_API_KEY",
+    "format": "regex",
+    "pattern": "inc_[A-Za-z0-9]{40}",
+    "rule_id": "incidentio-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "infracost-api-token",
@@ -1336,6 +1358,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/infracost.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "inngest-signing-key",
+    "service": "inngest",
+    "variable": "INNGEST_SIGNING_KEY",
+    "format": "regex",
+    "pattern": "signkey-prod-[a-f0-9]{64}",
+    "rule_id": "inngest-signing-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "intercom-api-key",
@@ -1364,6 +1395,15 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "ipinfo-token",
+    "service": "ipinfo",
+    "variable": "IPINFO_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{14}",
+    "rule_id": "ipinfo-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "artifactory-api-key",
     "service": "jfrog",
     "variable": "AKCP_KEY",
@@ -1377,43 +1417,67 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "artifactory-reference-token",
-    "service": "jfrog",
-    "variable": "CMVMD_KEY",
+    "id": "jina-api-key",
+    "service": "jina",
+    "variable": "JINA_API_KEY",
     "format": "regex",
-    "pattern": "(?a:\\bcmVmd[A-Za-z0-9]{59}\\b)",
-    "rule_id": "artifactory-reference-token",
-    "detector_regex": "(?a:\\bcmVmd[A-Za-z0-9]{59}\\b)",
-    "source_regex": "\\bcmVmd[A-Za-z0-9]{59}\\b",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/artifactory.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "jina_[a-f0-9]{32}[A-Za-z0-9_-]{12}",
+    "rule_id": "jina-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
-    "id": "jfrog-api-key",
-    "service": "jfrog",
-    "variable": "JFROG_KEY",
+    "id": "jira-api-token",
+    "service": "jira",
+    "variable": "JIRA_API_TOKEN",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{73})",
-    "rule_id": "jfrog-api-key",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:jfrog|artifactory|bintray|xray)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{73})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:jfrog|artifactory|bintray|xray)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{73})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/jfrog.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "ATATT3xFfGF0[A-Za-z0-9_-]{64}",
+    "rule_id": "jira-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
-    "id": "jfrog-identity-token",
-    "service": "jfrog",
-    "variable": "JFROG_KEY",
+    "id": "jotform-api-key",
+    "service": "jotform",
+    "variable": "JOTFORM_API_KEY",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{64})",
-    "rule_id": "jfrog-identity-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:jfrog|artifactory|bintray|xray)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:jfrog|artifactory|bintray|xray)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/jfrog.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "jotform-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "kinde-client-secret",
+    "service": "kinde",
+    "variable": "KINDE_CLIENT_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{50}",
+    "rule_id": "kinde-client-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "klarna-api-password",
+    "service": "klarna",
+    "variable": "KLARNA_API_PASSWORD",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "klarna-api-password",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "klaviyo-api-key",
+    "service": "klaviyo",
+    "variable": "KLAVIYO_API_KEY",
+    "format": "regex",
+    "pattern": "pk_[a-f0-9]{34}",
+    "rule_id": "klaviyo-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "koyeb-api-token",
+    "service": "koyeb",
+    "variable": "KOYEB_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{64}",
+    "rule_id": "koyeb-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "kraken-access-token",
@@ -1425,19 +1489,6 @@
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:kraken)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9\\/=_\\+\\-]{80,90})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:kraken)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9\\/=_\\+\\-]{80,90})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/kraken.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "kucoin-access-token",
-    "service": "kucoin",
-    "variable": "KUCOIN_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-f0-9]{24})",
-    "rule_id": "kucoin-access-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:kucoin)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:kucoin)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/kucoin.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
@@ -1455,6 +1506,15 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "langsmith-api-key",
+    "service": "langsmith",
+    "variable": "LANGCHAIN_API_KEY",
+    "format": "regex",
+    "pattern": "lsv2_pt_[a-f0-9]{32}_[a-f0-9]{10}",
+    "rule_id": "langsmith-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "launchdarkly-access-token",
     "service": "launchdarkly",
     "variable": "LAUNCHDARKLY_KEY",
@@ -1466,6 +1526,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/launchdarkly.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "lemonsqueezy-api-key",
+    "service": "lemonsqueezy",
+    "variable": "LEMONSQUEEZY_API_KEY",
+    "format": "regex",
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "lemonsqueezy-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "linear-api-key",
@@ -1486,19 +1555,6 @@
     "detector_regex": "lin_api_(?i)[a-z0-9]{40}"
   },
   {
-    "id": "linear-client-secret",
-    "service": "linear",
-    "variable": "LINEAR_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-f0-9]{32})",
-    "rule_id": "linear-client-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:linear)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:linear)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/linear.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
     "id": "linkedin-client-id",
     "service": "linkedin",
     "variable": "LINKEDIN_KEY",
@@ -1512,17 +1568,40 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "linkedin-client-secret",
-    "service": "linkedin",
-    "variable": "LINKEDIN_KEY",
+    "id": "linode-api-token",
+    "service": "linode",
+    "variable": "LINODE_TOKEN",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{16})",
-    "rule_id": "linkedin-client-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:linked[_-]?in)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:linked[_-]?in)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/linkedin.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[a-f0-9]{64}",
+    "rule_id": "linode-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "livekit-api-secret",
+    "service": "livekit",
+    "variable": "LIVEKIT_API_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "livekit-api-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "llamaparse-api-key",
+    "service": "llamaparse",
+    "variable": "LLAMA_CLOUD_API_KEY",
+    "format": "regex",
+    "pattern": "llx-[A-Za-z0-9]{48}",
+    "rule_id": "llamaparse-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "lob-api-key",
+    "service": "lob",
+    "variable": "LOB_API_KEY",
+    "format": "regex",
+    "pattern": "live_[a-f0-9]{35}",
+    "rule_id": "lob-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "looker-client-id",
@@ -1538,17 +1617,22 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "looker-client-secret",
-    "service": "looker",
-    "variable": "LOOKER_KEY",
+    "id": "loom-api-key",
+    "service": "loom",
+    "variable": "LOOM_API_KEY",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{24})",
-    "rule_id": "looker-client-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:looker)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:looker)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/looker.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "loom-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "loops-api-key",
+    "service": "loops",
+    "variable": "LOOPS_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "loops-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "mailchimp-api-key",
@@ -1580,37 +1664,6 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
     "evidence": "detector-pattern; not a provider specification",
     "detector_regex": "(?i)[\\w.-]{0,50}?(?:mailgun)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(key-[a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
-  },
-  {
-    "id": "mailgun-pub-key",
-    "service": "mailgun",
-    "variable": "MAILGUN_PUBLIC_KEY",
-    "format": "parts",
-    "parts": [
-      "pubkey-",
-      {
-        "length": 32,
-        "alphabet": "0123456789abcdef"
-      }
-    ],
-    "pattern": "pubkey-[a-f0-9]{32}",
-    "rule_id": "mailgun-pub-key",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "(?i)[\\w.-]{0,50}?(?:mailgun)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(pubkey-[a-f0-9]{32})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
-  },
-  {
-    "id": "mailgun-signing-key",
-    "service": "mailgun",
-    "variable": "MAILGUN_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-h0-9]{32}-[a-h0-9]{8}-[a-h0-9]{8})",
-    "rule_id": "mailgun-signing-key",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:mailgun)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-h0-9]{32}-[a-h0-9]{8}-[a-h0-9]{8})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:mailgun)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-h0-9]{32}-[a-h0-9]{8}-[a-h0-9]{8})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/mailgun.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
     "id": "mapbox-api-token",
@@ -1652,6 +1705,15 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "meilisearch-master-key",
+    "service": "meilisearch",
+    "variable": "MEILI_MASTER_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{32}",
+    "rule_id": "meilisearch-master-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "cisco-meraki-api-key",
     "service": "meraki",
     "variable": "MERAKI_KEY",
@@ -1663,6 +1725,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/meraki.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "mercury-api-token",
+    "service": "mercury",
+    "variable": "MERCURY_API_TOKEN",
+    "format": "regex",
+    "pattern": "secret-token:mercury_production_[A-Za-z0-9]{40}",
+    "rule_id": "mercury-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "messagebird-api-token",
@@ -1678,17 +1749,94 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "messagebird-client-id",
-    "service": "messagebird",
-    "variable": "MESSAGEBIRD_KEY",
+    "id": "miro-access-token",
+    "service": "miro",
+    "variable": "MIRO_ACCESS_TOKEN",
     "format": "regex",
-    "pattern": "(?a:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
-    "rule_id": "messagebird-client-id",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:message[_-]?bird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:message[_-]?bird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/messagebird.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "miro-access-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "mistral-api-key",
+    "service": "mistral",
+    "variable": "MISTRAL_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "mistral-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "mixpanel-token",
+    "service": "mixpanel",
+    "variable": "MIXPANEL_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "mixpanel-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "modal-token-secret",
+    "service": "modal",
+    "variable": "MODAL_TOKEN_SECRET",
+    "format": "regex",
+    "pattern": "ak-[A-Za-z0-9]{22}",
+    "rule_id": "modal-token-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "mollie-api-key",
+    "service": "mollie",
+    "variable": "MOLLIE_API_KEY",
+    "format": "regex",
+    "pattern": "live_[A-Za-z0-9]{30}",
+    "rule_id": "mollie-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "monday-api-token",
+    "service": "monday",
+    "variable": "MONDAY_API_TOKEN",
+    "format": "regex",
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "monday-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "mongodb-atlas-api-key",
+    "service": "mongodb",
+    "variable": "MONGODB_ATLAS_API_KEY",
+    "format": "regex",
+    "pattern": "[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}",
+    "rule_id": "mongodb-atlas-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "motherduck-token",
+    "service": "motherduck",
+    "variable": "MOTHERDUCK_TOKEN",
+    "format": "regex",
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "motherduck-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "mux-token-secret",
+    "service": "mux",
+    "variable": "MUX_TOKEN_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9+/]{64}",
+    "rule_id": "mux-token-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "neon-api-key",
+    "service": "neon",
+    "variable": "NEON_API_KEY",
+    "format": "regex",
+    "pattern": "napi_[a-z0-9]{60}",
+    "rule_id": "neon-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "netlify-access-token",
@@ -1715,6 +1863,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/newrelic.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "northflank-api-token",
+    "service": "northflank",
+    "variable": "NORTHFLANK_API_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{48}",
+    "rule_id": "northflank-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "notion-api-token",
@@ -1810,6 +1967,69 @@
     "detector_regex": "\\b(sk-(?:proj|svcacct|admin)-(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58})T3BlbkFJ(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58})\\b|sk-[a-zA-Z0-9]{20}T3BlbkFJ[a-zA-Z0-9]{20})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
   },
   {
+    "id": "openrouter-api-key",
+    "service": "openrouter",
+    "variable": "OPENROUTER_API_KEY",
+    "format": "regex",
+    "pattern": "sk-or-v1-[a-f0-9]{64}",
+    "rule_id": "openrouter-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "opsgenie-api-key",
+    "service": "opsgenie",
+    "variable": "OPSGENIE_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "opsgenie-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "optimizely-sdk-key",
+    "service": "optimizely",
+    "variable": "OPTIMIZELY_SDK_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{22}",
+    "rule_id": "optimizely-sdk-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "paddle-api-key",
+    "service": "paddle",
+    "variable": "PADDLE_API_KEY",
+    "format": "regex",
+    "pattern": "pdl_live_apikey_[A-Za-z0-9_]{48}",
+    "rule_id": "paddle-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "pagerduty-api-key",
+    "service": "pagerduty",
+    "variable": "PAGERDUTY_API_KEY",
+    "format": "regex",
+    "pattern": "u\\+[A-Za-z0-9_-]{18}",
+    "rule_id": "pagerduty-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "pandadoc-api-key",
+    "service": "pandadoc",
+    "variable": "PANDADOC_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "pandadoc-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "paystack-secret-key",
+    "service": "paystack",
+    "variable": "PAYSTACK_SECRET_KEY",
+    "format": "regex",
+    "pattern": "sk_live_[a-f0-9]{40}",
+    "rule_id": "paystack-secret-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "perplexity-api-key",
     "service": "perplexity",
     "variable": "PPLX__KEY",
@@ -1823,30 +2043,22 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "plaid-api-token",
-    "service": "plaid",
-    "variable": "PLAID_KEY",
+    "id": "pinecone-api-key",
+    "service": "pinecone",
+    "variable": "PINECONE_API_KEY",
     "format": "regex",
-    "pattern": "(?a:access-(?:sandbox|development|production)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
-    "rule_id": "plaid-api-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:plaid)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(access-(?:sandbox|development|production)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:plaid)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(access-(?:sandbox|development|production)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/plaid.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "pcsk_[A-Za-z0-9_]{70}",
+    "rule_id": "pinecone-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
-    "id": "plaid-client-id",
-    "service": "plaid",
-    "variable": "PLAID_KEY",
+    "id": "pipedrive-api-token",
+    "service": "pipedrive",
+    "variable": "PIPEDRIVE_API_TOKEN",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{24})",
-    "rule_id": "plaid-client-id",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:plaid)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:plaid)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{24})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/plaid.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "pipedrive-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "plaid-secret-key",
@@ -1875,30 +2087,22 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "planetscale-oauth-token",
-    "service": "planetscale",
-    "variable": "PSCALE_OAUTH__KEY",
+    "id": "plivo-auth-token",
+    "service": "plivo",
+    "variable": "PLIVO_AUTH_TOKEN",
     "format": "regex",
-    "pattern": "(?a:pscale_oauth_[\\w=\\.-]{32,64})",
-    "rule_id": "planetscale-oauth-token",
-    "detector_regex": "(?a:\\b(pscale_oauth_[\\w=\\.-]{32,64})(?:[\\x60'\"\\s;]|\\\\[nr]|$))",
-    "source_regex": "\\b(pscale_oauth_[\\w=\\.-]{32,64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/planetscale.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[A-Za-z0-9]{40}",
+    "rule_id": "plivo-auth-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
-    "id": "planetscale-password",
-    "service": "planetscale",
-    "variable": "PSCALE_PW__KEY",
+    "id": "posthog-api-key",
+    "service": "posthog",
+    "variable": "POSTHOG_API_KEY",
     "format": "regex",
-    "pattern": "(?a:(?i:pscale_pw_[\\w=\\.-]{32,64}))",
-    "rule_id": "planetscale-password",
-    "detector_regex": "(?a:(?i:\\b(pscale_pw_[\\w=\\.-]{32,64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)\\b(pscale_pw_(?i)[\\w=\\.-]{32,64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/planetscale.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "phc_[A-Za-z0-9]{43}",
+    "rule_id": "posthog-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "postman-api-token",
@@ -1940,6 +2144,15 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "propelauth-api-key",
+    "service": "propelauth",
+    "variable": "PROPELAUTH_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{64}",
+    "rule_id": "propelauth-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "pulumi-api-token",
     "service": "pulumi",
     "variable": "PUL__KEY",
@@ -1966,6 +2179,24 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "qdrant-api-key",
+    "service": "qdrant",
+    "variable": "QDRANT_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{48}",
+    "rule_id": "qdrant-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "railway-token",
+    "service": "railway",
+    "variable": "RAILWAY_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}",
+    "rule_id": "railway-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "rapidapi-access-token",
     "service": "rapidapi",
     "variable": "RAPIDAPI_KEY",
@@ -1977,6 +2208,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/rapidapi.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "razorpay-key-secret",
+    "service": "razorpay",
+    "variable": "RAZORPAY_KEY_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{24}",
+    "rule_id": "razorpay-key-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "readme-api-token",
@@ -1992,6 +2232,51 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "render-api-key",
+    "service": "render",
+    "variable": "RENDER_API_KEY",
+    "format": "regex",
+    "pattern": "rnd_[A-Za-z0-9]{28}",
+    "rule_id": "render-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "replicate-api-token",
+    "service": "replicate",
+    "variable": "REPLICATE_API_TOKEN",
+    "format": "regex",
+    "pattern": "r8_[A-Za-z0-9]{37}",
+    "rule_id": "replicate-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "resend-api-key",
+    "service": "resend",
+    "variable": "RESEND_API_KEY",
+    "format": "regex",
+    "pattern": "re_[A-Za-z0-9_]{28}",
+    "rule_id": "resend-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "roboflow-api-key",
+    "service": "roboflow",
+    "variable": "ROBOFLOW_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{20}",
+    "rule_id": "roboflow-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "rollbar-access-token",
+    "service": "rollbar",
+    "variable": "ROLLBAR_ACCESS_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "rollbar-access-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "rubygems-api-token",
     "service": "rubygems",
     "variable": "RUBYGEMS__KEY",
@@ -2003,6 +2288,42 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/rubygems.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "runpod-api-key",
+    "service": "runpod",
+    "variable": "RUNPOD_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Z0-9]{40}",
+    "rule_id": "runpod-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "sambanova-api-key",
+    "service": "sambanova",
+    "variable": "SAMBANOVA_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "sambanova-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "sanity-api-token",
+    "service": "sanity",
+    "variable": "SANITY_API_TOKEN",
+    "format": "regex",
+    "pattern": "sk[A-Za-z0-9]{100}",
+    "rule_id": "sanity-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "scaleway-secret-key",
+    "service": "scaleway",
+    "variable": "SCW_SECRET_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "scaleway-secret-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "scalingo-api-token",
@@ -2018,6 +2339,15 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "segment-write-key",
+    "service": "segment",
+    "variable": "SEGMENT_WRITE_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "segment-write-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "sendbird-access-id",
     "service": "sendbird",
     "variable": "SENDBIRD_KEY",
@@ -2026,19 +2356,6 @@
     "rule_id": "sendbird-access-id",
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:sendbird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:sendbird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/sendbird.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "sendbird-access-token",
-    "service": "sendbird",
-    "variable": "SENDBIRD_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-f0-9]{40})",
-    "rule_id": "sendbird-access-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:sendbird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:sendbird)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-f0-9]{40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/sendbird.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
@@ -2093,19 +2410,6 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "sentry-user-token",
-    "service": "sentry",
-    "variable": "SNTRYU__KEY",
-    "format": "regex",
-    "pattern": "(?a:sntryu_[a-f0-9]{64})",
-    "rule_id": "sentry-user-token",
-    "detector_regex": "(?a:\\b(sntryu_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$))",
-    "source_regex": "\\b(sntryu_[a-f0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/sentry.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
     "id": "settlemint-application-access-token",
     "service": "settlemint",
     "variable": "SM_AAT_KEY",
@@ -2114,32 +2418,6 @@
     "rule_id": "settlemint-application-access-token",
     "detector_regex": "(?a:\\b(sm_aat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$))",
     "source_regex": "\\b(sm_aat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/settlemint.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "settlemint-personal-access-token",
-    "service": "settlemint",
-    "variable": "SM_PAT_KEY",
-    "format": "regex",
-    "pattern": "(?a:sm_pat_[a-zA-Z0-9]{16})",
-    "rule_id": "settlemint-personal-access-token",
-    "detector_regex": "(?a:\\b(sm_pat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$))",
-    "source_regex": "\\b(sm_pat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/settlemint.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "settlemint-service-access-token",
-    "service": "settlemint",
-    "variable": "SM_SAT_KEY",
-    "format": "regex",
-    "pattern": "(?a:sm_sat_[a-zA-Z0-9]{16})",
-    "rule_id": "settlemint-service-access-token",
-    "detector_regex": "(?a:\\b(sm_sat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$))",
-    "source_regex": "\\b(sm_sat_[a-zA-Z0-9]{16})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/settlemint.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
@@ -2176,60 +2454,6 @@
     "detector_regex": "shpat_[a-fA-F0-9]{32}"
   },
   {
-    "id": "shopify-custom-access-token",
-    "service": "shopify",
-    "variable": "SHOPIFY_CUSTOM_ACCESS_TOKEN",
-    "format": "parts",
-    "parts": [
-      "shpca_",
-      {
-        "length": 32,
-        "alphabet": "0123456789abcdef"
-      }
-    ],
-    "pattern": "shpca_[a-f0-9]{32}",
-    "rule_id": "shopify-custom-access-token",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "shpca_[a-fA-F0-9]{32}"
-  },
-  {
-    "id": "shopify-private-app-access-token",
-    "service": "shopify",
-    "variable": "SHOPIFY_PRIVATE_APP_ACCESS_TOKEN",
-    "format": "parts",
-    "parts": [
-      "shppa_",
-      {
-        "length": 32,
-        "alphabet": "0123456789abcdef"
-      }
-    ],
-    "pattern": "shppa_[a-f0-9]{32}",
-    "rule_id": "shopify-private-app-access-token",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "shppa_[a-fA-F0-9]{32}"
-  },
-  {
-    "id": "shopify-shared-secret",
-    "service": "shopify",
-    "variable": "SHOPIFY_SHARED_SECRET",
-    "format": "parts",
-    "parts": [
-      "shpss_",
-      {
-        "length": 32,
-        "alphabet": "0123456789abcdef"
-      }
-    ],
-    "pattern": "shpss_[a-f0-9]{32}",
-    "rule_id": "shopify-shared-secret",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "shpss_[a-fA-F0-9]{32}"
-  },
-  {
     "id": "sidekiq-secret",
     "service": "sidekiq",
     "variable": "BUNDLE_GEMS__CONTRIBSYS__COM_KEY",
@@ -2256,97 +2480,13 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "slack-bot-token",
-    "service": "slack",
-    "variable": "SLACK_BOT_TOKEN",
-    "format": "parts",
-    "parts": [
-      "xoxb-",
-      {
-        "length": 12,
-        "alphabet": "0123456789"
-      },
-      "-",
-      {
-        "length": 12,
-        "alphabet": "0123456789"
-      },
-      "-",
-      {
-        "length": 24,
-        "alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-      }
-    ],
-    "pattern": "xoxb-[0-9]{12}-[0-9]{12}-[A-Za-z0-9]{24}",
-    "rule_id": "slack-bot-token",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml",
-    "evidence": "detector-pattern; not a provider specification",
-    "detector_regex": "xoxb-[0-9]{10,13}-[0-9]{10,13}[a-zA-Z0-9-]*"
-  },
-  {
-    "id": "slack-legacy-bot-token",
-    "service": "slack",
-    "variable": "XOXB_KEY",
+    "id": "snowflake-password",
+    "service": "snowflake",
+    "variable": "SNOWFLAKE_PASSWORD",
     "format": "regex",
-    "pattern": "(?a:xoxb-[0-9]{8,14}-[a-zA-Z0-9]{18,26})",
-    "rule_id": "slack-legacy-bot-token",
-    "detector_regex": "(?a:xoxb-[0-9]{8,14}-[a-zA-Z0-9]{18,26})",
-    "source_regex": "xoxb-[0-9]{8,14}-[a-zA-Z0-9]{18,26}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/slack.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "slack-legacy-token",
-    "service": "slack",
-    "variable": "XOXO_KEY",
-    "format": "regex",
-    "pattern": "(?a:xox[os]-\\d+-\\d+-\\d+-[a-fA-F\\d]+)",
-    "rule_id": "slack-legacy-token",
-    "detector_regex": "(?a:xox[os]-\\d+-\\d+-\\d+-[a-fA-F\\d]+)",
-    "source_regex": "xox[os]-\\d+-\\d+-\\d+-[a-fA-F\\d]+",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/slack.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "slack-legacy-workspace-token",
-    "service": "slack",
-    "variable": "XOXA_KEY",
-    "format": "regex",
-    "pattern": "(?a:xox[ar]-(?:\\d-)?[0-9a-zA-Z]{8,48})",
-    "rule_id": "slack-legacy-workspace-token",
-    "detector_regex": "(?a:xox[ar]-(?:\\d-)?[0-9a-zA-Z]{8,48})",
-    "source_regex": "xox[ar]-(?:\\d-)?[0-9a-zA-Z]{8,48}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/slack.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "slack-user-token",
-    "service": "slack",
-    "variable": "XOXP__KEY",
-    "format": "regex",
-    "pattern": "(?a:xox[pe](?:-[0-9]{10,13}){3}-[a-zA-Z0-9-]{28,34})",
-    "rule_id": "slack-user-token",
-    "detector_regex": "(?a:xox[pe](?:-[0-9]{10,13}){3}-[a-zA-Z0-9-]{28,34})",
-    "source_regex": "xox[pe](?:-[0-9]{10,13}){3}-[a-zA-Z0-9-]{28,34}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/slack.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "slack-webhook-url",
-    "service": "slack",
-    "variable": "SLACK_KEY",
-    "format": "regex",
-    "pattern": "(?a:(?:https?://)?hooks.slack.com/(?:services|workflows|triggers)/[A-Za-z0-9+/]{43,56})",
-    "rule_id": "slack-webhook-url",
-    "detector_regex": "(?a:(?:https?://)?hooks.slack.com/(?:services|workflows|triggers)/[A-Za-z0-9+/]{43,56})",
-    "source_regex": "(?:https?://)?hooks.slack.com/(?:services|workflows|triggers)/[A-Za-z0-9+/]{43,56}",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/slack.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[A-Za-z0-9!@#%]{24}",
+    "rule_id": "snowflake-password",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "snyk-api-token",
@@ -2360,6 +2500,15 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/snyk.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "sonarqube-token",
+    "service": "sonarqube",
+    "variable": "SONAR_TOKEN",
+    "format": "regex",
+    "pattern": "squ_[a-f0-9]{40}",
+    "rule_id": "sonarqube-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "sourcegraph-access-token",
@@ -2401,6 +2550,42 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "stability-api-key",
+    "service": "stability",
+    "variable": "STABILITY_API_KEY",
+    "format": "regex",
+    "pattern": "sk-[A-Za-z0-9]{48}",
+    "rule_id": "stability-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "statsig-server-secret-key",
+    "service": "statsig",
+    "variable": "STATSIG_SERVER_SECRET_KEY",
+    "format": "regex",
+    "pattern": "secret-[A-Za-z0-9]{43}",
+    "rule_id": "statsig-server-secret-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "storyblok-access-token",
+    "service": "storyblok",
+    "variable": "STORYBLOK_ACCESS_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{22}",
+    "rule_id": "storyblok-access-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "strapi-api-token",
+    "service": "strapi",
+    "variable": "STRAPI_API_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{64}",
+    "rule_id": "strapi-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "stripe-access-token",
     "service": "stripe",
     "variable": "STRIPE_SECRET_KEY",
@@ -2419,6 +2604,15 @@
     "detector_regex": "\\b((?:sk|rk)_(?:test|live|prod)_[a-zA-Z0-9]{10,99})(?:[\\x60'\"\\s;]|\\\\[nr]|$)"
   },
   {
+    "id": "stytch-secret",
+    "service": "stytch",
+    "variable": "STYTCH_SECRET",
+    "format": "regex",
+    "pattern": "secret-live-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "stytch-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "sumologic-access-id",
     "service": "sumologic",
     "variable": "SUMO_KEY",
@@ -2432,17 +2626,40 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "sumologic-access-token",
-    "service": "sumologic",
-    "variable": "SUMO_KEY",
+    "id": "supabase-service-role-key",
+    "service": "supabase",
+    "variable": "SUPABASE_SERVICE_ROLE_KEY",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{64})",
-    "rule_id": "sumologic-access-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:(?-i:[Ss]umo|SUMO))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:(?-i:[Ss]umo|SUMO))(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{64})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/sumologic.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "sbp_[a-f0-9]{40}",
+    "rule_id": "supabase-service-role-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "surrealdb-token",
+    "service": "surrealdb",
+    "variable": "SURREALDB_TOKEN",
+    "format": "regex",
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "surrealdb-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "surveymonkey-access-token",
+    "service": "surveymonkey",
+    "variable": "SURVEYMONKEY_ACCESS_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{100}",
+    "rule_id": "surveymonkey-access-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "taxjar-api-key",
+    "service": "taxjar",
+    "variable": "TAXJAR_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{32}",
+    "rule_id": "taxjar-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "telegram-bot-api-token",
@@ -2458,6 +2675,51 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
+    "id": "telnyx-api-key",
+    "service": "telnyx",
+    "variable": "TELNYX_API_KEY",
+    "format": "regex",
+    "pattern": "KEY[A-Za-z0-9_]{40}",
+    "rule_id": "telnyx-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "temporal-api-key",
+    "service": "temporal",
+    "variable": "TEMPORAL_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{48}",
+    "rule_id": "temporal-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "tidb-cloud-api-key",
+    "service": "tidb",
+    "variable": "TIDB_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "tidb-cloud-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "todoist-api-token",
+    "service": "todoist",
+    "variable": "TODOIST_API_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "todoist-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "together-api-key",
+    "service": "together",
+    "variable": "TOGETHER_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{64}",
+    "rule_id": "together-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
     "id": "travisci-access-token",
     "service": "travisci",
     "variable": "TRAVIS_KEY",
@@ -2469,6 +2731,33 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/travisci.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "trello-api-token",
+    "service": "trello",
+    "variable": "TRELLO_API_TOKEN",
+    "format": "regex",
+    "pattern": "ATTA[a-f0-9]{64}[A-F0-9]{8}",
+    "rule_id": "trello-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "triggerdev-secret-key",
+    "service": "triggerdev",
+    "variable": "TRIGGER_SECRET_KEY",
+    "format": "regex",
+    "pattern": "tr_prod_[A-Za-z0-9]{40}",
+    "rule_id": "triggerdev-secret-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "turso-auth-token",
+    "service": "turso",
+    "variable": "TURSO_AUTH_TOKEN",
+    "format": "regex",
+    "pattern": "eyJ[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{36}\\.[A-Za-z0-9_-]{43}",
+    "rule_id": "turso-auth-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "twilio-api-key",
@@ -2502,32 +2791,6 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "twitter-access-secret",
-    "service": "twitter",
-    "variable": "TWITTER_KEY",
-    "format": "regex",
-    "pattern": "(?a:[a-z0-9]{45})",
-    "rule_id": "twitter-access-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{45})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{45})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/twitter.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "twitter-access-token",
-    "service": "twitter",
-    "variable": "TWITTER_KEY",
-    "format": "regex",
-    "pattern": "(?a:[0-9]{15,25}-[a-zA-Z0-9]{20,40})",
-    "rule_id": "twitter-access-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{15,25}-[a-zA-Z0-9]{20,40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([0-9]{15,25}-[a-zA-Z0-9]{20,40})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/twitter.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
     "id": "twitter-api-key",
     "service": "twitter",
     "variable": "TWITTER_KEY",
@@ -2541,43 +2804,175 @@
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
   },
   {
-    "id": "twitter-api-secret",
-    "service": "twitter",
-    "variable": "TWITTER_KEY",
+    "id": "typeform-api-token",
+    "service": "typeform",
+    "variable": "TYPEFORM_API_TOKEN",
     "format": "regex",
-    "pattern": "(?a:[a-z0-9]{50})",
-    "rule_id": "twitter-api-secret",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{50})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}([a-z0-9]{50})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/twitter.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "tfp_[A-Za-z0-9]{44}_[A-Za-z0-9]{14}",
+    "rule_id": "typeform-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
-    "id": "twitter-bearer-token",
-    "service": "twitter",
-    "variable": "TWITTER_KEY",
+    "id": "typesense-api-key",
+    "service": "typesense",
+    "variable": "TYPESENSE_API_KEY",
     "format": "regex",
-    "pattern": "(?a:A{22}[a-zA-Z0-9%]{80,100})",
-    "rule_id": "twitter-bearer-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(A{22}[a-zA-Z0-9%]{80,100})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:twitter)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(A{22}[a-zA-Z0-9%]{80,100})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/twitter.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[A-Za-z0-9]{32}",
+    "rule_id": "typesense-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
-    "id": "yandex-access-token",
-    "service": "yandex",
-    "variable": "YANDEX_KEY",
+    "id": "unstructured-api-key",
+    "service": "unstructured",
+    "variable": "UNSTRUCTURED_API_KEY",
     "format": "regex",
-    "pattern": "(?a:t1\\.[A-Z0-9a-z_-]+[=]{0,2}\\.[A-Z0-9a-z_-]{86}[=]{0,2})",
-    "rule_id": "yandex-access-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(t1\\.[A-Z0-9a-z_-]+[=]{0,2}\\.[A-Z0-9a-z_-]{86}[=]{0,2})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(t1\\.[A-Z0-9a-z_-]+[=]{0,2}\\.[A-Z0-9a-z_-]{86}[=]{0,2})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/yandex.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+    "pattern": "[A-Za-z0-9]{30}",
+    "rule_id": "unstructured-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "uploadthing-secret",
+    "service": "uploadthing",
+    "variable": "UPLOADTHING_SECRET",
+    "format": "regex",
+    "pattern": "sk_live_[a-f0-9]{64}",
+    "rule_id": "uploadthing-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "upstash-redis-rest-token",
+    "service": "upstash",
+    "variable": "UPSTASH_REDIS_REST_TOKEN",
+    "format": "regex",
+    "pattern": "A[A-Za-z0-9_-]{63}=",
+    "rule_id": "upstash-redis-rest-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "uptimerobot-api-key",
+    "service": "uptimerobot",
+    "variable": "UPTIMEROBOT_API_KEY",
+    "format": "regex",
+    "pattern": "u[0-9]{7}-[a-f0-9]{24}",
+    "rule_id": "uptimerobot-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "vercel-token",
+    "service": "vercel",
+    "variable": "VERCEL_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{24}",
+    "rule_id": "vercel-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "vonage-api-key",
+    "service": "vonage",
+    "variable": "VONAGE_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}",
+    "rule_id": "vonage-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "voyage-api-key",
+    "service": "voyage",
+    "variable": "VOYAGE_API_KEY",
+    "format": "regex",
+    "pattern": "pa-[A-Za-z0-9_-]{43}",
+    "rule_id": "voyage-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "vultr-api-key",
+    "service": "vultr",
+    "variable": "VULTR_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Z0-9]{36}",
+    "rule_id": "vultr-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "wandb-api-key",
+    "service": "wandb",
+    "variable": "WANDB_API_KEY",
+    "format": "regex",
+    "pattern": "[a-f0-9]{40}",
+    "rule_id": "wandb-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "wasabi-secret-key",
+    "service": "wasabi",
+    "variable": "WASABI_SECRET_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9+/]{40}",
+    "rule_id": "wasabi-secret-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "weaviate-api-key",
+    "service": "weaviate",
+    "variable": "WEAVIATE_API_KEY",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{36}",
+    "rule_id": "weaviate-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "webex-access-token",
+    "service": "webex",
+    "variable": "WEBEX_ACCESS_TOKEN",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9_-]{64}",
+    "rule_id": "webex-access-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "webflow-api-token",
+    "service": "webflow",
+    "variable": "WEBFLOW_API_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{64}",
+    "rule_id": "webflow-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "wise-api-token",
+    "service": "wise",
+    "variable": "WISE_API_TOKEN",
+    "format": "regex",
+    "pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}",
+    "rule_id": "wise-api-token",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "workos-api-key",
+    "service": "workos",
+    "variable": "WORKOS_API_KEY",
+    "format": "regex",
+    "pattern": "sk_live_[A-Za-z0-9]{48}",
+    "rule_id": "workos-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "xai-api-key",
+    "service": "xai",
+    "variable": "XAI_API_KEY",
+    "format": "regex",
+    "pattern": "xai-[A-Za-z0-9]{80}",
+    "rule_id": "xai-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
+  },
+  {
+    "id": "xata-api-key",
+    "service": "xata",
+    "variable": "XATA_API_KEY",
+    "format": "regex",
+    "pattern": "xau_[A-Za-z0-9]{32}",
+    "rule_id": "xata-api-key",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   },
   {
     "id": "yandex-api-key",
@@ -2588,19 +2983,6 @@
     "rule_id": "yandex-api-key",
     "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(AQVN[A-Za-z0-9_\\-]{35,38})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
     "source_regex": "(?i)[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(AQVN[A-Za-z0-9_\\-]{35,38})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
-    "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/yandex.go",
-    "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
-    "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
-  },
-  {
-    "id": "yandex-aws-access-token",
-    "service": "yandex",
-    "variable": "YANDEX_KEY",
-    "format": "regex",
-    "pattern": "(?a:YC[a-zA-Z0-9_\\-]{38})",
-    "rule_id": "yandex-aws-access-token",
-    "detector_regex": "(?a:(?i:[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(YC[a-zA-Z0-9_\\-]{38})(?:[\\x60'\"\\s;]|\\\\[nr]|$)))",
-    "source_regex": "(?i)[\\w.-]{0,50}?(?:yandex)(?:[ \\t\\w.-]{0,20})[\\s'\"]{0,3}(?:=|>|:{1,3}=|\\|\\||:|=>|\\?=|,)[\\x60'\"\\s=]{0,5}(YC[a-zA-Z0-9_\\-]{38})(?:[\\x60'\"\\s;]|\\\\[nr]|$)",
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/yandex.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
@@ -2617,5 +2999,14 @@
     "source": "https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/cmd/generate/config/rules/zendesk.go",
     "source_revision": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
     "evidence": "detector-pattern; source-file service grouping; not official issuer specification"
+  },
+  {
+    "id": "zoom-api-secret",
+    "service": "zoom",
+    "variable": "ZOOM_API_SECRET",
+    "format": "regex",
+    "pattern": "[A-Za-z0-9]{36}",
+    "rule_id": "zoom-api-secret",
+    "evidence": "synthetic-api-catalog; 1-key-per-service"
   }
 ]
