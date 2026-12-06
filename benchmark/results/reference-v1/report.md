@@ -13,6 +13,6 @@ Fixed synthetic inputs; external credential verification disabled.
 | detect-secrets | 1.5.0 | 849 | 312 | 351 | 888 | 100 | 70.75% | 73.13% | 26.00% | 3.327 |
 
 Metrics count any finding in a fixture; provider classification is separate. Exact source-rule scores are available for Gitleaks only.
-Approximate Hypixel samples are unscored. Single-field inputs do not model all paired-credential requirements.
+Approximate samples are unscored. Single-field inputs do not model all paired-credential requirements.
 This is not a general scanner ranking. CPU time and peak RSS were not measured.
 GitHub hosted results require a separate eligible private repository and are not inferred from these local runs.

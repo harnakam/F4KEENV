@@ -174,7 +174,7 @@ def ingest_catalog(registry, catalog, body, url):
         registry.put('credentials', {'id': identity('cred', 'catalog', spec['id']), 'provider_id': key,
             'credential_type': 'unknown', 'variant': 'unverified',
             'auth': {'type': 'unknown', 'location': 'unknown'},
-            'serialization': {'status': 'approximate' if spec['id'] == 'hypixel-uuid' else 'detector_observed',
+            'serialization': {'status': 'approximate' if str(spec.get('evidence', '')).startswith('approximation:') else 'detector_observed',
                               'pattern': spec['pattern'], 'generator_rule': spec},
             'issuance': {'method': 'unknown', 'algorithm': 'unknown'}, 'confidence': 0.4,
             'evidence_kind': 'legacy_catalog', 'evidence_ids': [evidence_id],

@@ -182,7 +182,7 @@ def run_benchmark(corpus_directory, output, tools, config=None, timeout=300):
         m = result['metrics']
         table.append(f'| {name} | {result["version"]} | {m["tp"]} | {m["fp"]} | {m["fn"]} | {m["tn"]} | {m["unscored"]} | {percent(m["recall"])} | {percent(m["precision"])} | {percent(m["false_positive_rate"])} | {result["wall_seconds"]:.3f} |')
     table += ['', 'Metrics count any finding in a fixture; provider classification is separate. Exact source-rule scores are available for Gitleaks only.',
-              'Approximate Hypixel samples are unscored. Single-field inputs do not model all paired-credential requirements.',
+              'Approximate samples are unscored. Single-field inputs do not model all paired-credential requirements.',
               'This is not a general scanner ranking. CPU time and peak RSS were not measured.',
               'GitHub hosted results require a separate eligible private repository and are not inferred from these local runs.', '']
     (output / 'report.md').write_text('\n'.join(table), encoding='utf-8', newline='\n')

@@ -1,11 +1,11 @@
 # F4KEENV
 
 多数のAPIサービスの認証情報を模した合成シークレット・データセット。
-現在の生成カタログは **115サービス・191形式**です。元の16サービス・25形式から拡張しました。
-追加166形式は固定した公開検出ルールとGoソースのサービス分類に由来し、独立したGo正規表現でも生成例を検証しています。
+現在の生成カタログは **1,319サービス・1,319形式**（1サービスあたり1キー形式）です。
+`dataset/` は各サービス1サンプル（計1,319件）の合成シークレットを保持しています。
 サービス数はトークン種別数と分け、汎用JWT・秘密鍵・ハッシュ等をサービスとして数えません。
-これは「115サービスの現行公式発行方式を確認済み」という意味ではありません。
-既存の公開10,000件と最初のベンチマークは、旧16サービス・25形式の凍結スナップショットです。
+これは「1,319サービスの現行公式発行方式を確認済み」という意味ではありません。
+最初のベンチマークは、旧スナップショットに対する結果です。
 既存の121個の環境設定ファイルも保持しています。
 
 ## 調査台帳の収集
@@ -109,7 +109,7 @@ UUID/commit hashの自然な負例を区別します。固定seedが既定で、
 値にダミー用markerを入れず、manifestに `synthetic`・`never_issued`・`public_release:false`・
 出典ID・generator version・seed ID・ファイルハッシュを必須で持たせます。
 公開形式が不明なサービスのキーを捏造しません。生成対象からの除外件数もmanifestに記録します。
-近似形式のHypixelは正解ラベルを `null` にして採点から除外します。
+近似形式のサンプルは正解ラベルを `null` にして採点から除外します。
 
 Gitleaksはローカルの実バイナリーを実行します。TruffleHogは `--no-verification --no-update`、
 detect-secretsは `--no-verify` を固定し、外部のcredential検証を止めます。
@@ -167,11 +167,11 @@ python scripts/generate_envs.py --check
 - `research/pattern-results.json`: 公開ルールの正規表現との比較結果。
 
 GitHub、Stripe、AWS、DigitalOcean、Shopify、Mailgun、npm、OpenAI、SendGrid、
-Twilio、Slack、Discord、Datadog、Linear、Anthropic、Hypixel等の115サービスを対象とします。
+Twilio、Slack、Discord、Datadog、Linear、Anthropic、Gemini等の1,319サービス（1サービス1形式）を対象とします。
 同じサービスの異なるトークン種別は別の「形式」として数えます。
 公開キーや識別子も含むため、全件が秘密鍵という分類ではありません。
 
-Hypixel以外の190形式の根拠はGitleaksの公開検出定義です。参照コミットは
+一部形式の根拠はGitleaksの公開検出定義です。参照コミットは
 `5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c`。
 [元定義](https://github.com/gitleaks/gitleaks/blob/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c/config/gitleaks.toml)
 は現行API仕様の保証ではなく、旧形式・ヒューリスティックを含みます。
@@ -193,10 +193,6 @@ Hypixel以外の190形式の根拠はGitleaksの公開検出定義です。参�
 3検出器の4,584判定は `benchmark/results/expanded-115/` を参照してください。
 高忠実度の11,460件の値本体はローカルの `benchmark-local/secrets-115-services/` に保持し、
 新しい値を公開GitHubへ自動追加する処理は含めません。
-
-[Hypixel公式資料](https://api.hypixel.net/)は `API-Key` ヘッダーを確認できますが、
-UUID形式の保証は確認できていません。HypixelのUUID v4サンプルは**近似形式**として
-区別し、現行キー形式の確認済みデータや検出器の正例として扱いません。
 
 ## 評価上の限界
 
